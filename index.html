@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İŞPUSULAM | Doğru İşin, Doğru Yönü</title>
+<style>
+:root {
+  --navy:#10294b;
+  --blue:#194b7b;
+  --gold:#e9b849;
+  --light:#f5f7fb;
+  --text:#26364a;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
+a {text-decoration:none;color:inherit}
+header {background:var(--navy);color:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo {display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:.3px}
+.compass {width:39px;height:39px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:25px}
+nav {display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:14px}
+nav a:hover {color:var(--gold)}
+.navbutton,.goldbutton {background:var(--gold);color:var(--navy);border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero {background:linear-gradient(135deg,#10294b,#194b7b);color:white;text-align:center;padding:65px 18px 55px}
+.hero h1 {font-size:clamp(29px,5vw,46px);margin-bottom:13px}
+.hero p {color:#d9e4f1;font-size:17px;margin-bottom:30px}
+.search {background:white;color:var(--text);max-width:900px;margin:auto;padding:13px;border-radius:13px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;box-shadow:0 12px 35px #071b383d}
+.search input,.search select {width:100%;padding:14px;border:1px solid #dce2e9;border-radius:8px;background:white;color:#35465a;font-size:14px;min-width:0}
+.search button {padding:14px 20px;border:0;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:bold;cursor:pointer}
+.quick {max-width:900px;margin:25px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quick a {background:white;color:var(--navy);padding:18px;border-radius:11px;font-weight:bold;display:block}
+.quick span {display:block;color:#718096;font-weight:normal;font-size:13px;margin-top:5px}
+main {max-width:1120px;margin:40px auto;padding:0 20px}
+.sectionhead {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.sectionhead h2 {font-size:23px;color:var(--navy)}
+.sectionhead a {color:var(--blue);font-size:14px;font-weight:bold}
+.categories {display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:42px}
+.category {background:white;border:1px solid #e8edf3;border-radius:12px;padding:20px 12px;text-align:center}
+.category b {display:block;color:var(--navy);margin-top:9px}
+.category span {font-size:26px}
+.jobs {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.job {background:white;border:1px solid #e5eaf0;border-radius:12px;padding:20px}
+.job h3 {font-size:17px;color:var(--navy);margin:12px 0 8px}
+.job p {font-size:13px;color:#718096;margin:6px 0}
+.tag {display:inline-block;background:#fff5d9;color:#805d12;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:bold}
+.job button {margin-top:16px;width:100%;background:var(--navy);color:white;border:0;border-radius:7px;padding:11px;cursor:pointer}
+.info {margin-top:45px;background:#eaf0f7;border-radius:15px;padding:30px;text-align:center}
+.info h2 {color:var(--navy);margin-bottom:10px}
+.info p {color:#5c6b7d;line-height:1.7}
+footer {background:var(--navy);color:#d9e4f1;padding:35px 7%;margin-top:45px}
+.footerrow {display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer h3 {color:white;margin-bottom:10px}
+footer p,footer a {font-size:13px;line-height:2;color:#d9e4f1}
+#notice {display:none;background:#e9f5eb;color:#17612b;padding:13px;border-radius:8px;margin:15px auto;max-width:900px;text-align:center}
+@media(max-width:720px) {
+ header {padding:14px 18px}
+ nav {width:100%;gap:13px;font-size:13px}
+ .hero {padding:45px 15px}
+ .search {grid-template-columns:1fr}
+ .quick {grid-template-columns:1fr 1fr}
+ .categories {grid-template-columns:repeat(2,1fr)}
+ .jobs {grid-template-columns:1fr}
+ main {margin-top:30px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo"><span class="compass">✥</span> İŞPUSULAM</a>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#ilanlar">İş İlanları</a>
+    <a href="#kategoriler">Meslekler</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <button class="navbutton" onclick="alert('Üyelik sistemi sonraki aşamada kurulacak.')">Giriş Yap</button>
+  </nav>
+</header>
+
+<section class="hero" id="anasayfa">
+  <h1>Doğru İşin, Doğru Yönü!</h1>
+  <p>Aradığın işi bul. İhtiyacın olan çalışanı keşfet.</p>
+  <div class="search">
+    <input id="keyword" placeholder="Meslek veya pozisyon ara...">
+    <select id="city">
+      <option value="">Şehir seç</option>
+      <option>Şanlıurfa</option><option>Gaziantep</option>
+      <option>İstanbul</option><option>Ankara</option>
+      <option>İzmir</option><option>Adana</option>
+      <option>Diyarbakır</option><option>Mardin</option>
+    </select>
+    <select id="type">
+      <option value="">Çalışma türü</option>
+      <option>Tam zamanlı</option><option>Yarı zamanlı</option>
+      <option>Günlük</option><option>Uzaktan</option>
+    </select>
+    <button onclick="searchJobs()">İlan Ara</button>
+  </div>
+  <div id="notice"></div>
+  <div class="quick">
+    <a href="#ilanlar">👤 İş Arıyorum<span>İş fırsatlarını keşfet</span></a>
+    <a href="#ilanlar">🏢 Eleman Arıyorum<span>Çalışan aramaya başla</span></a>
+  </div>
+</section>
+
+<main>
+  <section id="kategoriler">
+    <div class="sectionhead"><h2>Popüler Meslekler</h2><a href="#ilanlar">İlanlara göz at →</a></div>
+    <div class="categories">
+      <div class="category"><span>🪚</span><b>Mobilya</b></div>
+      <div class="category"><span>🏗️</span><b>İnşaat</b></div>
+      <div class="category"><span>🚚</span><b>Şoförlük</b></div>
+      <div class="category"><span>🏭</span><b>Fabrika</b></div>
+      <div class="category"><span>💻</span><b>Bilgi Teknolojileri</b></div>
+      <div class="category"><span>🛒</span><b>Satış</b></div>
+      <div class="category"><span>🍽️</span><b>Restoran</b></div>
+      <div class="category"><span>📦</span><b>Depo ve Lojistik</b></div>
+    </div>
+  </section>
+
+  <section id="ilanlar">
+    <div class="sectionhead"><h2>Öne Çıkan İş İlanları</h2><a href="#ilanlar">Tüm ilanlar →</a></div>
+    <div class="jobs" id="joblist">
+      <article class="job" data-city="Şanlıurfa" data-type="Tam zamanlı" data-key="mobilya montaj ustası marangoz">
+        <span class="tag">Örnek ilan</span>
+        <h3>Mobilya Montaj Ustası</h3>
+        <p>📍 Şanlıurfa</p><p>🕒 Tam zamanlı</p>
+        <button onclick="showJob('Mobilya Montaj Ustası')">İlanı incele</button>
+      </article>
+      <article class="job" data-city="Gaziantep" data-type="Tam zamanlı" data-key="depo personeli lojistik">
+        <span class="tag">Örnek ilan</span>
+        <h3>Depo Personeli</h3>
+        <p>📍 Gaziantep</p><p>🕒 Tam zamanlı</p>
+        <button onclick="showJob('Depo Personeli')">İlanı incele</button>
+      </article>
+      <article class="job" data-city="İstanbul" data-type="Yarı zamanlı" data-key="satış danışmanı mağaza">
+        <span class="tag">Örnek ilan</span>
+        <h3>Satış Danışmanı</h3>
+        <p>📍 İstanbul</p><p>🕒 Yarı zamanlı</p>
+        <button onclick="showJob('Satış Danışmanı')">İlanı incele</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="info" id="hakkimizda">
+    <h2>İŞPUSULAM ile doğru yönü bul</h2>
+    <p>İş arayanlarla işverenleri buluşturma hedefiyle yola çıktık. Amacımız, iş fırsatlarını daha erişilebilir hale getiren güvenilir ve güçlü bir platform oluşturmaktır.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footerrow">
+    <div><h3>✥ İŞPUSULAM</h3><p>Doğru İşin, Doğru Yönü!</p></div>
+    <div><h3>Kurumsal</h3><p><a href="#hakkimizda">Hakkımızda</a><br><a href="#ilanlar">İş İlanları</a></p></div>
+    <div><h3>Bilgi</h3><p>İletişim<br>Gizlilik Politikası<br>Kullanım Koşulları</p></div>
+  </div>
+  <p style="margin-top:25px;border-top:1px solid #ffffff30;padding-top:15px">© 2026 İŞPUSULAM. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+function searchJobs(){
+ const key=document.getElementById('keyword').value.toLocaleLowerCase('tr');
+ const city=document.getElementById('city').value;
+ const type=document.getElementById('type').value;
+ let count=0;
+ document.querySelectorAll('.job').forEach(job=>{
+  const matchKey=!key||job.dataset.key.includes(key)||job.innerText.toLocaleLowerCase('tr').includes(key);
+  const matchCity=!city||job.dataset.city===city;
+  const matchType=!type||job.dataset.type===type;
+  job.style.display=matchKey&&matchCity&&matchType?'block':'none';
+  if(matchKey&&matchCity&&matchType) count++;
+ });
+ const notice=document.getElementById('notice');
+ notice.style.display='block';
+ notice.innerText=count+' örnek ilan bulundu. Bu ilanlar demo amaçlıdır.';
+ document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'});
+}
+function showJob(name){
+ alert(name+'\\n\\nBu örnek bir ilandır. Gerçek başvuru sistemi sonraki aşamada kurulacaktır.');
+}
+</script>
+</body>
+</html>
