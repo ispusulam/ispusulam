@@ -4,179 +4,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="İŞPUSULAM iş arayanlarla işverenleri buluşturmayı hedefleyen iş ilanları platformudur.">
 <title>İŞPUSULAM | Doğru İşin, Doğru Yönü</title>
 <style>
-:root {
-  --navy:#10294b;
-  --blue:#194b7b;
-  --gold:#e9b849;
-  --light:#f5f7fb;
-  --text:#26364a;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-body {font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
-a {text-decoration:none;color:inherit}
-header {background:var(--navy);color:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo {display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:.3px}
-.compass {width:39px;height:39px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:25px}
-nav {display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:14px}
-nav a:hover {color:var(--gold)}
-.navbutton,.goldbutton {background:var(--gold);color:var(--navy);border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero {background:linear-gradient(135deg,#10294b,#194b7b);color:white;text-align:center;padding:65px 18px 55px}
-.hero h1 {font-size:clamp(29px,5vw,46px);margin-bottom:13px}
-.hero p {color:#d9e4f1;font-size:17px;margin-bottom:30px}
-.search {background:white;color:var(--text);max-width:900px;margin:auto;padding:13px;border-radius:13px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;box-shadow:0 12px 35px #071b383d}
-.search input,.search select {width:100%;padding:14px;border:1px solid #dce2e9;border-radius:8px;background:white;color:#35465a;font-size:14px;min-width:0}
-.search button {padding:14px 20px;border:0;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:bold;cursor:pointer}
-.quick {max-width:900px;margin:25px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.quick a {background:white;color:var(--navy);padding:18px;border-radius:11px;font-weight:bold;display:block}
-.quick span {display:block;color:#718096;font-weight:normal;font-size:13px;margin-top:5px}
-main {max-width:1120px;margin:40px auto;padding:0 20px}
-.sectionhead {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.sectionhead h2 {font-size:23px;color:var(--navy)}
-.sectionhead a {color:var(--blue);font-size:14px;font-weight:bold}
-.categories {display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:42px}
-.category {background:white;border:1px solid #e8edf3;border-radius:12px;padding:20px 12px;text-align:center}
-.category b {display:block;color:var(--navy);margin-top:9px}
-.category span {font-size:26px}
-.jobs {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.job {background:white;border:1px solid #e5eaf0;border-radius:12px;padding:20px}
-.job h3 {font-size:17px;color:var(--navy);margin:12px 0 8px}
-.job p {font-size:13px;color:#718096;margin:6px 0}
-.tag {display:inline-block;background:#fff5d9;color:#805d12;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:bold}
-.job button {margin-top:16px;width:100%;background:var(--navy);color:white;border:0;border-radius:7px;padding:11px;cursor:pointer}
-.info {margin-top:45px;background:#eaf0f7;border-radius:15px;padding:30px;text-align:center}
-.info h2 {color:var(--navy);margin-bottom:10px}
-.info p {color:#5c6b7d;line-height:1.7}
-footer {background:var(--navy);color:#d9e4f1;padding:35px 7%;margin-top:45px}
-.footerrow {display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-footer h3 {color:white;margin-bottom:10px}
-footer p,footer a {font-size:13px;line-height:2;color:#d9e4f1}
-#notice {display:none;background:#e9f5eb;color:#17612b;padding:13px;border-radius:8px;margin:15px auto;max-width:900px;text-align:center}
-@media(max-width:720px) {
- header {padding:14px 18px}
- nav {width:100%;gap:13px;font-size:13px}
- .hero {padding:45px 15px}
- .search {grid-template-columns:1fr}
- .quick {grid-template-columns:1fr 1fr}
- .categories {grid-template-columns:repeat(2,1fr)}
- .jobs {grid-template-columns:1fr}
- main {margin-top:30px}
+:root{--navy:#10294b;--blue:#194b7b;--gold:#e9b849;--light:#f5f7fb;--ink:#26364a;--muted:#718096;--line:#e5eaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.5}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:#fff;padding:15px max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;white-space:nowrap}
+.compass{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:25px}
+.navlinks{display:flex;align-items:center;gap:23px;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:8px;padding:12px 17px;font-weight:700}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-outline{background:transparent;border:1px solid #ffffff80;color:white}
+.menu-toggle{display:none;background:transparent;color:white;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;font-size:22px}
+.hero{background:linear-gradient(120deg,#10294b,#194b7b);color:#fff;text-align:center;padding:65px 18px 55px}
+.hero-inner{max-width:1050px;margin:auto}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-size:clamp(31px,5vw,49px);line-height:1.15;margin-bottom:16px}
+.hero>div>p{color:#d9e4f1;font-size:17px;margin-bottom:30px}
+.searchbox{background:#fff;color:var(--ink);padding:13px;border-radius:15px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;box-shadow:0 15px 40px #071b3840}
+.searchbox input,.searchbox select{width:100%;min-width:0;padding:15px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.searchbox button{border:0;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;padding:14px 23px}
+.search-note{font-size:12px;color:#d9e4f1;margin-top:13px}
+.notice{display:none;background:#eaf6ed;color:#24633a;border-radius:9px;padding:12px;margin:15px auto 0;max-width:950px}
+.quicklinks{max-width:850px;margin:25px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quickcard{background:#fff;color:var(--navy);padding:18px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:13px;box-shadow:0 5px 18px #061a3330}
+.quickicon{font-size:28px}
+.quickcard strong{display:block;font-size:16px}
+.quickcard small{color:var(--muted)}
+main{max-width:1160px;margin:auto;padding:42px 20px}
+.section{margin-bottom:45px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}
+.section-head h2{font-size:24px;color:var(--navy)}
+.section-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.section-head>a{color:var(--blue);font-size:14px;font-weight:700}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{border:1px solid var(--line);border-radius:12px;padding:19px 13px;text-align:center;background:#fff;transition:.2s}
+.category:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 20px #10294b12}
+.category span{font-size:27px}
+.category strong{display:block;color:var(--navy);margin-top:7px;font-size:14px}
+.category small{color:var(--muted);font-size:12px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.job{border:1px solid var(--line);border-radius:13px;padding:19px;background:#fff}
+.job-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{background:#fff5d9;color:#805d12;border-radius:5px;padding:5px 8px;font-size:11px;font-weight:700}
+.job h3{color:var(--navy);font-size:17px;margin:14px 0 8px}
+.job p{font-size:13px;color:var(--muted);margin:5px 0}
+.job .company{font-weight:700;color:#526174}
+.job button{width:100%;margin-top:15px;background:var(--navy);color:#fff;border:0;padding:11px;border-radius:7px}
+.empty{display:none;text-align:center;padding:28px;background:var(--light);border-radius:10px;color:var(--muted);grid-column:1/-1}
+.employer{background:#f0f4f9;border-radius:16px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.employer h2{color:var(--navy);margin-bottom:8px}
+.employer p{color:var(--muted);font-size:14px;max-width:620px}
+.employer .btn{white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{padding:20px;border:1px solid var(--line);border-radius:12px}
+.step b{color:var(--gold);font-size:24px}
+.step h3{color:var(--navy);font-size:16px;margin:8px 0}
+.step p{font-size:13px;color:var(--muted)}
+.about{background:var(--navy);color:white;border-radius:15px;padding:30px;text-align:center}
+.about h2{margin-bottom:10px}
+.about p{max-width:750px;margin:auto;color:#d9e4f1;font-size:14px}
+footer{background:#0b1f39;color:#d9e4f1;padding:35px 6%}
+.footer-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer h3{color:#fff;margin-bottom:10px}
+footer p,footer a{font-size:13px;line-height:2;color:#d9e4f1}
+.copyright{max-width:1120px;margin:25px auto 0;padding-top:15px;border-top:1px solid #ffffff25;font-size:12px;color:#aebed0}
+@media(max-width:760px){
+ header{padding:13px 17px;flex-wrap:wrap}
+ .menu-toggle{display:block}
+ .navlinks{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:0}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:12px 5px;border-top:1px solid #ffffff20}
+ .nav-actions{margin-left:auto}
+ .nav-actions .btn-outline{display:none}
+ .hero{padding:43px 15px}
+ .hero>div>p{font-size:15px}
+ .searchbox{grid-template-columns:1fr}
+ .searchbox button{padding:15px}
+ .quicklinks{gap:9px}
+ .quickcard{padding:13px 9px;gap:7px}
+ .quickcard strong{font-size:14px}
+ .quickcard small{font-size:11px}
+ main{padding:32px 16px}
+ .categories{grid-template-columns:repeat(2,1fr);gap:10px}
+ .jobs{grid-template-columns:1fr}
+ .section-head h2{font-size:21px}
+ .employer{align-items:flex-start;flex-direction:column;padding:23px}
+ .steps{grid-template-columns:1fr}
+ .footer-inner{grid-template-columns:1fr 1fr}
+ .footer-inner>div:first-child{grid-column:1/-1}
 }
 </style>
 </head>
 <body>
 <header>
-  <a href="#" class="logo"><span class="compass">✥</span> İŞPUSULAM</a>
-  <nav>
-    <a href="#anasayfa">Ana Sayfa</a>
-    <a href="#ilanlar">İş İlanları</a>
-    <a href="#kategoriler">Meslekler</a>
-    <a href="#hakkimizda">Hakkımızda</a>
-    <button class="navbutton" onclick="alert('Üyelik sistemi sonraki aşamada kurulacak.')">Giriş Yap</button>
-  </nav>
+<a class="logo" href="#anasayfa"><span class="compass">✥</span>İŞPUSULAM</a>
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+<nav class="navlinks" id="navlinks">
+<a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a>
+<a href="#ilanlar" onclick="closeMenu()">İş İlanları</a>
+<a href="#kategoriler" onclick="closeMenu()">Meslekler</a>
+<a href="#isveren" onclick="closeMenu()">İşverenler</a>
+<a href="#hakkimizda" onclick="closeMenu()">Hakkımızda</a>
+</nav>
+<div class="nav-actions">
+<button class="btn btn-outline" onclick="demo('Üyelik ve giriş sistemi sonraki aşamada kurulacaktır.')">Giriş Yap</button>
+<button class="btn btn-gold" onclick="demo('İşveren üyeliği sonraki aşamada kurulacaktır.')">İlan Ver</button>
+</div>
 </header>
 
 <section class="hero" id="anasayfa">
-  <h1>Doğru İşin, Doğru Yönü!</h1>
-  <p>Aradığın işi bul. İhtiyacın olan çalışanı keşfet.</p>
-  <div class="search">
-    <input id="keyword" placeholder="Meslek veya pozisyon ara...">
-    <select id="city">
-      <option value="">Şehir seç</option>
-      <option>Şanlıurfa</option><option>Gaziantep</option>
-      <option>İstanbul</option><option>Ankara</option>
-      <option>İzmir</option><option>Adana</option>
-      <option>Diyarbakır</option><option>Mardin</option>
-    </select>
-    <select id="type">
-      <option value="">Çalışma türü</option>
-      <option>Tam zamanlı</option><option>Yarı zamanlı</option>
-      <option>Günlük</option><option>Uzaktan</option>
-    </select>
-    <button onclick="searchJobs()">İlan Ara</button>
-  </div>
-  <div id="notice"></div>
-  <div class="quick">
-    <a href="#ilanlar">👤 İş Arıyorum<span>İş fırsatlarını keşfet</span></a>
-    <a href="#ilanlar">🏢 Eleman Arıyorum<span>Çalışan aramaya başla</span></a>
-  </div>
+<div class="hero-inner">
+<div class="eyebrow">İŞİN VE GELECEĞİN BULUŞMA NOKTASI</div>
+<h1>Doğru İşin, Doğru Yönü!</h1>
+<p>Aradığın işi bul. İhtiyacın olan çalışanı keşfet.</p>
+<div class="searchbox">
+<input id="keyword" placeholder="Meslek, pozisyon veya firma ara">
+<select id="city">
+<option value="">Tüm şehirler</option>
+<option>Şanlıurfa</option><option>Gaziantep</option><option>İstanbul</option>
+<option>Ankara</option><option>İzmir</option><option>Adana</option>
+<option>Diyarbakır</option><option>Mardin</option>
+</select>
+<select id="worktype">
+<option value="">Tüm çalışma türleri</option>
+<option>Tam zamanlı</option><option>Yarı zamanlı</option>
+<option>Günlük</option><option>Uzaktan</option>
+</select>
+<button onclick="searchJobs()">İlan Ara</button>
+</div>
+<div class="search-note">Aradığın fırsata birkaç adımda ulaş.</div>
+<div class="notice" id="notice"></div>
+<div class="quicklinks">
+<a class="quickcard" href="#ilanlar"><span class="quickicon">👤</span><span><strong>İş Arıyorum</strong><small>İş fırsatlarını keşfet</small></span></a>
+<a class="quickcard" href="#isveren"><span class="quickicon">🏢</span><span><strong>Eleman Arıyorum</strong><small>Ekibine uygun çalışanı bul</small></span></a>
+</div>
+</div>
 </section>
 
 <main>
-  <section id="kategoriler">
-    <div class="sectionhead"><h2>Popüler Meslekler</h2><a href="#ilanlar">İlanlara göz at →</a></div>
-    <div class="categories">
-      <div class="category"><span>🪚</span><b>Mobilya</b></div>
-      <div class="category"><span>🏗️</span><b>İnşaat</b></div>
-      <div class="category"><span>🚚</span><b>Şoförlük</b></div>
-      <div class="category"><span>🏭</span><b>Fabrika</b></div>
-      <div class="category"><span>💻</span><b>Bilgi Teknolojileri</b></div>
-      <div class="category"><span>🛒</span><b>Satış</b></div>
-      <div class="category"><span>🍽️</span><b>Restoran</b></div>
-      <div class="category"><span>📦</span><b>Depo ve Lojistik</b></div>
-    </div>
-  </section>
+<section class="section" id="kategoriler">
+<div class="section-head"><div><h2>Popüler Meslekler</h2><p>İlgilendiğin alandaki fırsatları keşfet.</p></div><a href="#ilanlar">İlanlara git →</a></div>
+<div class="categories">
+<a class="category" href="#ilanlar" onclick="pick('Mobilya')"><span>🪚</span><strong>Mobilya</strong><small>Üretim ve montaj</small></a>
+<a class="category" href="#ilanlar" onclick="pick('İnşaat')"><span>🏗️</span><strong>İnşaat</strong><small>Usta ve saha işleri</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Şoför')"><span>🚚</span><strong>Şoförlük</strong><small>Taşımacılık ve lojistik</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Fabrika')"><span>🏭</span><strong>Fabrika</strong><small>Üretim ve paketleme</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Teknoloji')"><span>💻</span><strong>Teknoloji</strong><small>Yazılım ve bilişim</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Satış')"><span>🛒</span><strong>Satış</strong><small>Mağaza ve pazarlama</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Restoran')"><span>🍽️</span><strong>Restoran</strong><small>Mutfak ve servis</small></a>
+<a class="category" href="#ilanlar" onclick="pick('Depo')"><span>📦</span><strong>Depo ve Lojistik</strong><small>Depo ve sevkiyat</small></a>
+</div>
+</section>
 
-  <section id="ilanlar">
-    <div class="sectionhead"><h2>Öne Çıkan İş İlanları</h2><a href="#ilanlar">Tüm ilanlar →</a></div>
-    <div class="jobs" id="joblist">
-      <article class="job" data-city="Şanlıurfa" data-type="Tam zamanlı" data-key="mobilya montaj ustası marangoz">
-        <span class="tag">Örnek ilan</span>
-        <h3>Mobilya Montaj Ustası</h3>
-        <p>📍 Şanlıurfa</p><p>🕒 Tam zamanlı</p>
-        <button onclick="showJob('Mobilya Montaj Ustası')">İlanı incele</button>
-      </article>
-      <article class="job" data-city="Gaziantep" data-type="Tam zamanlı" data-key="depo personeli lojistik">
-        <span class="tag">Örnek ilan</span>
-        <h3>Depo Personeli</h3>
-        <p>📍 Gaziantep</p><p>🕒 Tam zamanlı</p>
-        <button onclick="showJob('Depo Personeli')">İlanı incele</button>
-      </article>
-      <article class="job" data-city="İstanbul" data-type="Yarı zamanlı" data-key="satış danışmanı mağaza">
-        <span class="tag">Örnek ilan</span>
-        <h3>Satış Danışmanı</h3>
-        <p>📍 İstanbul</p><p>🕒 Yarı zamanlı</p>
-        <button onclick="showJob('Satış Danışmanı')">İlanı incele</button>
-      </article>
-    </div>
-  </section>
+<section class="section" id="ilanlar">
+<div class="section-head"><div><h2>Örnek İş İlanları</h2><p>Arama özelliğini denemek için örnek ilanlar.</p></div></div>
+<div class="jobs" id="joblist">
+<article class="job" data-city="Şanlıurfa" data-type="Tam zamanlı" data-key="mobilya montaj ustası marangoz">
+<div class="job-top"><span class="tag">DEMO İLAN</span><span>📍 Şanlıurfa</span></div>
+<h3>Mobilya Montaj Ustası</h3><p class="company">Örnek Mobilya Firması</p><p>🕒 Tam zamanlı</p>
+<button onclick="demo('Bu bir örnek ilandır. Gerçek başvuru sistemi henüz kurulmadı.')">İlanı İncele</button>
+</article>
+<article class="job" data-city="Gaziantep" data-type="Tam zamanlı" data-key="depo personeli lojistik sevkiyat">
+<div class="job-top"><span class="tag">DEMO İLAN</span><span>📍 Gaziantep</span></div>
+<h3>Depo Personeli</h3><p class="company">Örnek Lojistik Firması</p><p>🕒 Tam zamanlı</p>
+<button onclick="demo('Bu bir örnek ilandır. Gerçek başvuru sistemi henüz kurulmadı.')">İlanı İncele</button>
+</article>
+<article class="job" data-city="İstanbul" data-type="Yarı zamanlı" data-key="satış danışmanı mağaza satış">
+<div class="job-top"><span class="tag">DEMO İLAN</span><span>📍 İstanbul</span></div>
+<h3>Satış Danışmanı</h3><p class="company">Örnek Mağaza</p><p>🕒 Yarı zamanlı</p>
+<button onclick="demo('Bu bir örnek ilandır. Gerçek başvuru sistemi henüz kurulmadı.')">İlanı İncele</button>
+</article>
+<div class="empty" id="empty">Aramana uygun örnek ilan bulunamadı.</div>
+</div>
+</section>
 
-  <section class="info" id="hakkimizda">
-    <h2>İŞPUSULAM ile doğru yönü bul</h2>
-    <p>İş arayanlarla işverenleri buluşturma hedefiyle yola çıktık. Amacımız, iş fırsatlarını daha erişilebilir hale getiren güvenilir ve güçlü bir platform oluşturmaktır.</p>
-  </section>
+<section class="section employer" id="isveren">
+<div><h2>İşveren misiniz?</h2><p>Aradığınız çalışanı bulmak için İŞPUSULAM ile tanışın. İşveren ilan sistemi bir sonraki geliştirme aşamasında açılacaktır.</p></div>
+<button class="btn btn-gold" onclick="demo('İşveren ilan verme sistemi sonraki aşamada kurulacaktır.')">İşveren Bilgisi</button>
+</section>
+
+<section class="section">
+<div class="section-head"><div><h2>İŞPUSULAM Nasıl Çalışır?</h2><p>Hedefimiz iş arayanlarla işverenleri kolayca buluşturmak.</p></div></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Fırsatları keşfet</h3><p>Meslek ve şehir bilgisine göre ilanları ara.</p></div>
+<div class="step"><b>02</b><h3>Sana uygun işi seç</h3><p>İlanın detaylarını incele ve seçeneklerini değerlendir.</p></div>
+<div class="step"><b>03</b><h3>İşverenle buluş</h3><p>Başvuru ve iletişim sistemimiz sonraki aşamada devreye girecek.</p></div>
+</div>
+</section>
+
+<section class="section about" id="hakkimizda">
+<h2>İŞPUSULAM ile doğru yönü bul</h2>
+<p>İş arayanlarla işverenleri buluşturma hedefiyle yola çıktık. Türkiye genelinde erişilebilir, güvenilir ve kullanışlı bir iş platformu oluşturmak için çalışıyoruz.</p>
+</section>
 </main>
 
 <footer>
-  <div class="footerrow">
-    <div><h3>✥ İŞPUSULAM</h3><p>Doğru İşin, Doğru Yönü!</p></div>
-    <div><h3>Kurumsal</h3><p><a href="#hakkimizda">Hakkımızda</a><br><a href="#ilanlar">İş İlanları</a></p></div>
-    <div><h3>Bilgi</h3><p>İletişim<br>Gizlilik Politikası<br>Kullanım Koşulları</p></div>
-  </div>
-  <p style="margin-top:25px;border-top:1px solid #ffffff30;padding-top:15px">© 2026 İŞPUSULAM. Tüm hakları saklıdır.</p>
+<div class="footer-inner">
+<div><h3>✥ İŞPUSULAM</h3><p>Doğru İşin, Doğru Yönü!</p><p>İşin ve geleceğin buluşma noktası.</p></div>
+<div><h3>Platform</h3><p><a href="#ilanlar">İş İlanları</a><br><a href="#kategoriler">Meslekler</a><br><a href="#isveren">İşverenler</a></p></div>
+<div><h3>Kurumsal</h3><p><a href="#hakkimizda">Hakkımızda</a><br>İletişim<br>Gizlilik ve Kullanım</p></div>
+</div>
+<div class="copyright">© 2026 İŞPUSULAM. Tüm hakları saklıdır. Bu site şu anda test sürümündedir.</div>
 </footer>
 
 <script>
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+function closeMenu(){document.getElementById('navlinks').classList.remove('open')}
+function demo(message){alert(message)}
+function pick(value){document.getElementById('keyword').value=value;searchJobs()}
 function searchJobs(){
- const key=document.getElementById('keyword').value.toLocaleLowerCase('tr');
+ const key=document.getElementById('keyword').value.trim().toLocaleLowerCase('tr');
  const city=document.getElementById('city').value;
- const type=document.getElementById('type').value;
+ const type=document.getElementById('worktype').value;
  let count=0;
  document.querySelectorAll('.job').forEach(job=>{
-  const matchKey=!key||job.dataset.key.includes(key)||job.innerText.toLocaleLowerCase('tr').includes(key);
-  const matchCity=!city||job.dataset.city===city;
-  const matchType=!type||job.dataset.type===type;
-  job.style.display=matchKey&&matchCity&&matchType?'block':'none';
-  if(matchKey&&matchCity&&matchType) count++;
+  const words=(job.dataset.key+' '+job.innerText).toLocaleLowerCase('tr');
+  const ok=(!key||words.includes(key))&&(!city||job.dataset.city===city)&&(!type||job.dataset.type===type);
+  job.style.display=ok?'block':'none';
+  if(ok)count++;
  });
+ document.getElementById('empty').style.display=count?'none':'block';
  const notice=document.getElementById('notice');
  notice.style.display='block';
- notice.innerText=count+' örnek ilan bulundu. Bu ilanlar demo amaçlıdır.';
+ notice.textContent=count+' örnek ilan bulundu. Bu ilanlar demo amaçlıdır.';
  document.getElementById('ilanlar').scrollIntoView({behavior:'smooth'});
-}
-function showJob(name){
- alert(name+'\\n\\nBu örnek bir ilandır. Gerçek başvuru sistemi sonraki aşamada kurulacaktır.');
 }
 </script>
 </body>
